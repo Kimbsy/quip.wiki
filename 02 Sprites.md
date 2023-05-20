@@ -1,3 +1,5 @@
+For a quick demo, check out the [basic-sprite](https://github.com/Kimbsy/quip/tree/master/example_games/basic-sprite) example game.
+
 # Adding Sprites
 
 Adding sprites to a scene is straightforward, the scene's configuration map can specify a `:sprites` vector.
