@@ -1,5 +1,3 @@
-# Sprites
-
 Adding sprites to a scene is straightforward, the scene's configuration map can specify a `:sprites` vector.
 
 ``` Clojure

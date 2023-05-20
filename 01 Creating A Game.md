@@ -1,5 +1,3 @@
-# Creating a game
-
 The `quip.core/game` function takes an options map and returns a quip game configuration which can be transformed into a Quil sketch and executed using `quip.core/run`.
 
 ``` Clojure
@@ -10,7 +8,7 @@ The `quip.core/game` function takes an options map and returns a quip game confi
 (quip.core/run g)
 ```
 
-## Scenes
+# Scenes
 
 In order to do anything useful, your game's options map should include at least an `:init-scenes-fn` and a `:current-scene`.
 
@@ -46,7 +44,7 @@ The `:draw-fn` of the current scene is called every frame. It takes the updated 
 (qp/run g)
 ```
 
-## State
+# State
 
 The `state` that is passed into a scene's update and draw functions can contain anything you like. It's the primary place to store information about the game as it runs and is available in all scene update functions, input handling functions, collision handling functions, tween on-complete functions etc. By default it will contain a map of the scenes in the game, the set of currently held keyboard keys, and some utility fields.
 
