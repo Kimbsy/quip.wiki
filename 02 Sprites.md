@@ -1,3 +1,5 @@
+# Adding Sprites
+
 Adding sprites to a scene is straightforward, the scene's configuration map can specify a `:sprites` vector.
 
 ``` Clojure
@@ -55,6 +57,8 @@ Sprites have their own update and draw functions, you can invoke them in the sce
   (qpsprite/draw-scene-sprites state))
 ```
 
+# Image Sprites
+
 An image sprite needs a group keyword (used for collision detection, and z-height layers), a position vector, a width, a height, and a filepath for it's image (relative to the `resources` directory).
 
 Optionally you can also specify:
@@ -75,9 +79,11 @@ Optionally you can also specify:
  )
 ```
 
-The default update function updates the position based on the velocity, the default draw function draws the image to the scene. The default bounding function (used for collision detection) returns a rectangle based on the sprites width and height unless `:points` are specified in which case it will return the polygon they describe. Specifying `:bounds-fn` will override the default bounding function and should return a set of points describing a polygon.
+The default update function modifies the sprite position based on its velocity, the default draw function draws the sprite image to the scene. The default bounding function (used for collision detection) returns a rectangle based on the sprites width and height unless `:points` are specified in which case it will return the polygon they describe. Specifying `:bounds-fn` will override the default bounding function and should return a set of points describing a polygon.
 
-The animated-sprite function is slightly more complex as it takes a spritesheet image (rather than a single image) and an optional `:animations` configuration map describing the animations found in the spritesheet (each animation should be a row in the spritesheet). The animation configuration map should detail each animation, specifying `:frames` (the number of frames in this animation), `:y-offset` (zero-indexed position from the top of the sheet, with the unit being the sprite's height) and `:frame-delay` (the number of game frames to wait before moving to the next animation frame). Finally, the sprite should also specify the `:current-animation`.
+# Animated Sprites
+
+The `animated-sprite` function is slightly more complex as it takes a spritesheet image (rather than a single image) and an optional `:animations` configuration map describing the animations found in the spritesheet (each animation should be a row in the spritesheet). The animation configuration map should detail each animation, specifying `:frames` (the number of frames in this animation), `:y-offset` (zero-indexed position from the top of the sheet, with the unit being the sprite's height) and `:frame-delay` (the number of game frames to wait before moving to the next animation frame). Finally, the sprite should also specify the `:current-animation`.
 
 ``` Clojure
 (qpsprite/animated-sprite
