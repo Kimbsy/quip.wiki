@@ -8,9 +8,23 @@ The `quip.core/game` function takes an options map and returns a quip game confi
 (quip.core/run g)
 ```
 
+# Config
+
+There are some optional configuration fields you can specify in your game's options map:
+
+``` Clojure
+(quip.core/game
+ {:title       "title"   ;; the title of the game window
+  :size        [600 400] ;; [x y] dimensions of the game in pixels
+  :setup       #()       ;; function returning the initial state of the game
+  :on-close    #()       ;; function called when the game closes
+  :frame-rate  60        ;; target frame rate for the game
+  })
+```
+
 # Scenes
 
-In order to do anything useful, your game's options map should include at least an `:init-scenes-fn` and a `:current-scene`.
+In order to do anything useful, your game's options map should also include at least an `:init-scenes-fn` and a `:current-scene`.
 
 The `:init-scenes-fn` should be a function which returns a map of `scene-key => scene-configuration` where each scene-configuration should be a map representing the state of that scene. Primarily, a scene-configuration should contain a `:update-fn`, and a `:draw-fn`. The `:current-scene` should be a scene-key.
 
