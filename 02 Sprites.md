@@ -44,6 +44,8 @@ Alternatively sprites can be added to or removed from a scene by modifying the `
                                   "enemy.png"))
 ```
 
+# Updating and Drawing Sprites
+
 Sprites have their own update and draw functions, you can invoke them in the scene update and draw functions:
 
 ``` Clojure
@@ -59,7 +61,13 @@ Sprites have their own update and draw functions, you can invoke them in the sce
   (qpsprite/draw-scene-sprites state))
 ```
 
-# Image Sprites
+# Available Sprites
+
+There are several ready to use sprites provided by quip. However creating your own sprite is often helpful, especially if you want it to include advanced behaviour.
+
+Custom sprites should be represented by a map, containing at a minimum a `:sprite-group`, an `:update-fn` and a `:draw-fn`.
+
+## Image Sprite
 
 An image sprite needs a group keyword (used for collision detection, and z-height layers), a position vector, a width, a height, and a filepath for it's image (relative to the `resources` directory).
 
@@ -83,7 +91,7 @@ Optionally you can also specify:
 
 The default update function modifies the sprite position based on its velocity, the default draw function draws the sprite image to the scene. The default bounding function (used for collision detection) returns a rectangle based on the sprites width and height unless `:points` are specified in which case it will return the polygon they describe. Specifying `:bounds-fn` will override the default bounding function and should return a set of points describing a polygon.
 
-# Animated Sprites
+# Animated Sprite
 
 The `animated-sprite` function is slightly more complex as it takes a spritesheet image (rather than a single image) and an optional `:animations` configuration map describing the animations found in the spritesheet (each animation should be a row in the spritesheet). The animation configuration map should detail each animation, specifying `:frames` (the number of frames in this animation), `:y-offset` (zero-indexed position from the top of the sheet, with the unit being the sprite's height) and `:frame-delay` (the number of game frames to wait before moving to the next animation frame). Finally, the sprite should also specify the `:current-animation`.
 
@@ -104,4 +112,29 @@ The `animated-sprite` function is slightly more complex as it takes a spriteshee
                      :y-offset    2
                      :frame-delay 8}}
  :current-animation :idle)
+```
+
+# Text Sprite
+
+The `text-sprite` function requires the text to display and the position. It takes several optional arguments, such as `:font`, `:size`, `:color` and `:offsets`.
+
+``` Clojure
+(qpsprite/text-sprite
+ "Super Cool Game"
+ [200 150]
+ :font "Ubuntu Mono Italic"  ;; font must exist
+ :size 32                    ;; font height in pixels
+ :color [255 0 0]            ;; [R G B] colour
+ :offsets [:left :center])   ;; alignment offsets
+```
+
+The `:offsets` field is a vector of one or two keywords. If a single keyword it will apply to both x and y (e.g. `[:center]`), if two keywords they will apply to the x and y axis respectively (e.g. `[:left :top]`). This field defaults to `[:center]`.
+
+The font being used for a `text-sprite` must exist on the end user's system. To ensure this you can add the `<font>.tff` file to your `resources` directory and add the font to the game state during setup using Quil's `create-font` function.
+
+``` Clojure
+(defn setup
+  []
+  {:font (quil.core/create-font "UbuntuMono-Italic.ttf"
+                                quip.utils/default-text-size)})
 ```
