@@ -55,7 +55,7 @@ Several useful collision detection functions are provided by the `quip.collision
 - `pos-in-rect?` is the `:pos` of `a` inside the width/height (`w-h`) rectangle of `b`?
 - `rect-contains-pos?` is the `:pos` of `b` inside the `w-h` rectangle of `a`?
 - `w-h-rects-collide?` do the `w-h` rectangles of `a` and `b` overlap?
-- `pos-in-poly?` is the `:pos` of `a` inside the [bounding polygon](custom-bounds-functions) of `b`?
+- `pos-in-poly?` is the `:pos` of `a` inside the bounding polygon of `b`? (see [Custom Bounds Functions](06-Collision-Detection#custom-bounds-functions))
 - `poly-contains-pos?` is the `:pos` of `b` inside the bounding polygon of `a`?
 - `polys-collide?` do the bounding polygons of `a` and `b` overlap?
 - `pos-in-rotating-poly?` is the `:pos` of `a` inside the bounding polygon of `b` allowing for the `:rotation` angle of `b`?
