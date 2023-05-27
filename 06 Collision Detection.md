@@ -39,7 +39,7 @@ The first collision handler takes both an `a` and a `b` sprite and returns an up
   [state]
   (-> state
       quip.sprite/update-scene-sprites
-      ;; you must update collisions for them to work
+      ;; You must update collisions for them to work
       quip.collision/update-collisions))
 ```
 
@@ -75,7 +75,7 @@ Sprites with complex shapes may want to specify a custom bounds function. When c
  24
  48
  "ship.png"
- :points [[0 -160]     ;; makes kind of a ship shape:
+ :points [[0 -160]     ;; Makes kind of a ship shape:
           [79 -67]     ;;
           [79 90]      ;;    ^
           [52 160]     ;;   / \
