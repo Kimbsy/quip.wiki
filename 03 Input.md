@@ -43,7 +43,7 @@ Whenever a key is pressed (or released) the global state will be threaded throug
   []
   {:level-01 {:key-pressed-fns [player-movement]}})
 
-(def g (qp/game {:init-scenes-fn scenes
+(def g (quip/game {:init-scenes-fn scenes
                  :current-scene :level-01}))
 ```
 

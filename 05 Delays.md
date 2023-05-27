@@ -14,7 +14,7 @@ A delay is represented as a map:
 The `quip.delay` namespace provides a `->delay` function for creating them.
 
 ``` Clojure
-(qpuip.delay/->delay 50 (fn [state] ... ) :tag :optional-tag)
+(quip.delay/->delay 50 (fn [state] ... ) :tag :optional-tag)
 ```
 
 When defining a scene configuration map you can specify a `:delays` vector.
@@ -38,8 +38,8 @@ In order for your delays to work your scene's `:update-fn` must call `update-del
 (defn update-level-01
   [state]
   (-> state
-      (qpsprite/update-scene-sprites)
-      (qpdelay/update-delays)))
+      (quip.sprite/update-scene-sprites)
+      (quip.delay/update-delays)))
 ```
 
 # Available Delays

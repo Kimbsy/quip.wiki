@@ -38,9 +38,9 @@ The first collision handler takes both an `a` and a `b` sprite and returns an up
 (defn update-level-01
   [state]
   (-> state
-      qpsprite/update-scene-sprites
+      quip.sprite/update-scene-sprites
       ;; you must update collisions for them to work
-      qpcollision/update-collisions))
+      quip.collision/update-collisions))
 ```
 
 # Collision Detection Functions
