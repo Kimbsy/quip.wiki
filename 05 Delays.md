@@ -11,10 +11,10 @@ A delay is represented as a map:
  }
 ```
 
-The `quip.delay` namespace provides a `->delay` function for creating them.
+The `quip.delay` namespace provides a `delay` function for creating them.
 
 ``` Clojure
-(quip.delay/->delay 50 (fn [state] ... ) :tag :optional-tag)
+(quip.delay/delay 50 (fn [state] ... ) :tag :optional-tag)
 ```
 
 When defining a scene configuration map you can specify a `:delays` vector.
@@ -23,7 +23,7 @@ When defining a scene configuration map you can specify a `:delays` vector.
 (defn scenes []
   {:level-01 {:update-fn update-level-01
               :draw-fn draw-level-01
-              :delays [(quip.delay/->delay
+              :delays [(quip.delay/delay
                          50
                          (fn [state] ... ))]}})
 ```
@@ -67,7 +67,7 @@ The `add-tween-to-sprites` function takes a frame-count, a tween and a sprite se
               :draw-fn draw-level-01
               :delays [(quip.delay/add-tween-to-sprites
                         500
-                        (quip.tween/->tween ...)
+                        (quip.tween/tween ...)
                         (quip.sprite/group-pred :enemies))]}})
 ```
 

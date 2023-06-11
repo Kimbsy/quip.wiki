@@ -8,11 +8,11 @@ Currently tweens are limited to sprites, they allow you to modify an attribute o
 
 # Creating a Tween
 
-The `quip.tweens/->tween` function requires a keyword (the field to modify) and a scalar value (the target). It returns a tween that can be attached to a sprite with the `quip.tween/add-tween` function.
+The `quip.tweens/tween` function requires a keyword (the field to modify) and a scalar value (the target). It returns a tween that can be attached to a sprite with the `quip.tween/add-tween` function.
 
 ``` Clojure
 ;; A simple tween which will rotate a sprite from its current `:rotation` 180 degrees.
-(def t (quip.tween/->tween :rotation 180))
+(def t (quip.tween/tween :rotation 180))
 
 ;; Adding the tween to the player sprite will start the tween
 (quip.tween/add-tween player t)
@@ -33,7 +33,7 @@ You can set the number of frames that a tween should take to complete by specify
 
 ``` Clojure
 ;; This tween will flip the sprite in 15 frames instead of 100
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :rotation
         180
         :step-count 15))
@@ -47,7 +47,7 @@ This function should take the current value of the field, and a delta `d` to mod
 
 ``` Clojure
 ;; We want to tween the x value of `:pos`
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :pos
         30
         :update-fn (fn [[x y] d]
@@ -58,7 +58,7 @@ For convenience, the `quip.tween` namespace provides the `tween-x-fn` and `tween
 
 ``` Clojure
 ;; It's often easier to use the built in function
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :pos
         30
         :update-fn quip.tween/tween-x-fn))
@@ -120,7 +120,7 @@ You can make a tween "yoyo" by setting the `:yoyo?` optional argument to `true`.
 
 ``` Clojure
 ;; We want to tween the x value of `:pos` and yoyo back to the original value
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :pos
         30
         :update-fn (fn [[x y] d]
@@ -134,7 +134,7 @@ Once again, the `quip.tween` namespace provides built-in functions for yoyo upda
 
 ``` Clojure
 ;; It's often easier to use the built in functions
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :pos
         30
         :update-fn quip.tween/tween-x-fn
@@ -145,7 +145,7 @@ Once again, the `quip.tween` namespace provides built-in functions for yoyo upda
 You can also specify a function to modify the sprite when it has completed the initial tween and is about to start the yoyo. The `:on-yoyo-fn` optional argument should be a function that takes the current value of the sprite and returns the updated sprite.
 
 ``` Clojure
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :pos
         30
         :update-fn quip.tween/tween-x-fn
@@ -162,7 +162,7 @@ You can specify a number of times to repeat the tween (including yoyo) with the 
 
 ``` Clojure
 ;; Flip the sprite upside down, then back up, 10 times
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :rotation
         180
         :yoyo? true
@@ -173,7 +173,7 @@ You can also specify a function to modify the sprite when a repeat has completed
 
 ``` Clojure
 ;; Flip the sprite upside down, then back up, forever
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :rotation
         180
         :yoyo? true
@@ -191,7 +191,7 @@ Finally you can specify a function to modify the sprite when a tween has fully c
 
 ``` Clojure
 ;; Flip the sprite upside down, then back up, gain some xp for doing so
-(def t (quip.tween/->tween
+(def t (quip.tween/tween
         :rotation
         180
         :yoyo? true
