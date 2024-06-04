@@ -10,7 +10,7 @@ You can specify a `:colliders` vector in a scene configuration map.
 
 ``` Clojure
 (defn colliders
-  "Returns the list of colliders in the scene
+  "Returns the list of colliders in the scene"
   []
   [(quip.collision/collider
     :player    ;; Sprite group `a`
