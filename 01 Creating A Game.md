@@ -1,11 +1,11 @@
-The `quip.core/game` function takes an options map and returns a quip game configuration which can be transformed into a Quil sketch and executed using `quip.core/run`.
+The `quip.core/game` function takes an options map and returns a quip game configuration which can be transformed into a Quil sketch and executed using `quip.core/start!`.
 
 ``` Clojure
 ;; The simplest "game"
 (def g (quip.core/game {}))
 
 ;; It's not exciting, but it does run
-(quip.core/run g)
+(quip.core/start! g)
 ```
 
 # Config
@@ -15,7 +15,7 @@ There are some optional configuration fields you can specify in your game's opti
 ``` Clojure
 (quip.core/game
  {:title       "title"   ;; the title of the game window
-  :size        [600 400] ;; [x y] dimensions of the game in pixels
+  :size        [600 400] ;; either the [x y] dimensions of the game in pixels or `:fullscreen`
   :setup       #()       ;; function returning the initial state of the game
   :on-close    #()       ;; function called when the game closes
   :frame-rate  60        ;; target frame rate for the game
@@ -35,27 +35,27 @@ The `:draw-fn` of the current scene is called every frame. It takes the updated 
 ``` Clojure
 (ns quip.foo
   (:require [quip.core :as qp]
-            [quip.utils :as qpu]))
+            [quip.util :as u]))
 
 (defn update-level-01
   [state]
   ;; always return the state, even if we're not doing anything
   state)
 
-(defn draw-level-01
+(defn draw-level-01!
   [state]
   ;; fill the screen with an RGB colour
-  (qpu/background [0 43 54]))
+  (u/background [0 43 54]))
 
 (defn scenes
   []
   {:level-01 {:update-fn update-level-01
-              :draw-fn draw-level-01}})
+              :draw-fn draw-level-01!}})
 
 (def g (qp/game {:init-scenes-fn scenes
                  :current-scene :level-01}))
 
-(qp/run g)
+(qp/start! g)
 ```
 
 # State
@@ -67,15 +67,15 @@ You can enrich the initial state of the game by supplying a `:setup` function in
 ``` Clojure
 (ns quip.foo
   (:require [quip.core :as qp]
-            [quip.utils :as qpu]))
+            [quip.utils :as u]))
 
 (defn update-level-01 [state] state)
 
-(defn draw-level-01 [state] (qpu/background [0 43 54]))
+(defn draw-level-01! [state] (u/background [0 43 54]))
 
 (defn scenes []
   {:level-01 {:update-fn update-level-01
-              :draw-fn draw-level-01}})
+              :draw-fn draw-level-01!}})
 
 (defn setup
   []
@@ -89,5 +89,5 @@ You can enrich the initial state of the game by supplying a `:setup` function in
                  :current-scene :level-01
                  :setup setup}))
 
-(qp/run g)
+(qp/start! g)
 ```
