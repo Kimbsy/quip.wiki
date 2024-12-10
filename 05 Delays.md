@@ -2,7 +2,7 @@ For a quick demo, check out the [delays](https://github.com/Kimbsy/quip/tree/mas
 
 Delays are a useful tool for deferring the execution of arbitrary functions until a set number of frames have passed.
 
-A useful utility function `quip.util/ms->frames` can be used to estimate the number of frames that will be processed in a duration (in milliseconds). The single argument version uses the game's current frame-rate, and so only works while the game is running. you can use the two argument version to specify a known frame-rate if you are outside a running game (e.g. defining initial delays in a scene initialisation function). Alternatively you can just specify the number of frames directly.
+A useful utility function `quip.util/ms->frames` can be used to estimate the number of frames that will be processed in a duration (in milliseconds). The single argument version uses the game's current frame-rate, and so only works while the game is running. you can use the two argument version to specify a known frame-rate if you are outside a running game (e.g. defining initial delays or tweens in a scene initialisation function). Alternatively you can just specify the number of frames directly.
 
 ``` Clojure
 (u/ms->frames 500)       ;; uses the curent framerate to calclate an estimate

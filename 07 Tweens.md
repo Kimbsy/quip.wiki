@@ -4,29 +4,29 @@ For a quick demo, check out the [tweens](https://github.com/Kimbsy/quip/tree/mas
 
 A tween is a description of a desired change over a period of time.
 
-Currently tweens are limited to sprites, they allow you to modify an attribute of the sprite by specifying a target value (relative to the current value), how quickly the target value should be reached, and with what kind of progression curve (linear, quadratic, elastic etc. see [Easing Functions](07-Tweens#easing-functions)). Configuration options are available for reversing and repeating tweens, as well at triggering code at different points as the tween progresses.
+Currently tweens are limited to sprites, they allow you to modify an attribute of the sprite by specifying an attribute, a target value (relative to the current value), how quickly the target value should be reached, and with what kind of progression curve (linear, quadratic, elastic etc. see [Easing Functions](07-Tweens#easing-functions)). Configuration options are available for reversing and repeating tweens, as well at triggering code at different points as the tween progresses.
 
 # Creating a Tween
 
 The `quip.tweens/tween` function requires a keyword (the field to modify) and a scalar value (the target). It returns a tween that can be attached to a sprite with the `quip.tween/add-tween` function.
 
 ``` Clojure
-;; A simple tween which will rotate a sprite from its current `:rotation` 180 degrees.
+;; A simple reusable tween which will rotate a sprite from its current `:rotation` 180 degrees.
 (def t (quip.tween/tween :rotation 180))
 
 ;; Adding the tween to the player sprite will start the tween
 (quip.tween/add-tween player t)
 ```
 
-> :warning: You must call the `quip.tween/update-sprite-tweens` function on the game state in your scene's update function:
+> :warning: You must call the `quip.tween/update-state` function on the game state in your scene's update function:
 
 ``` Clojure
 (defn update-level-01
   [state]
   (-> state
-      quip.sprite/update-scene-sprites
+      quip.sprite/update-state
       ;; You must update tweens for them to work
-      quip.tween/update-sprite-tweens))
+      quip.tween/update-state))
 ```
 
 You can set the number of frames that a tween should take to complete by specifying the `:step-count`. This defaults to 100, lower numbers will make the tween complete faster, but very low numbers won't be as smooth.
@@ -39,9 +39,17 @@ You can set the number of frames that a tween should take to complete by specify
         :step-count 15))
 ```
 
+A useful utility function `quip.util/ms->frames` can be used to estimate the number of frames that will be processed in a duration (in milliseconds). The single argument version uses the game's current frame-rate, and so only works while the game is running. you can use the two argument version to specify a known frame-rate if you are outside a running game (e.g. defining initial delays or tweens in a scene initialisation function). Alternatively you can just specify the number of frames directly.
+
+``` Clojure
+(u/ms->frames 500)       ;; uses the curent framerate to calclate an estimate
+
+(u/ms->frames 1000 60)   ;; optionally use a set framerate
+```
+
 # Non-scalar Values
 
-If the field you want to tween is not a scalar, numerical value (such as `:pos` or `:vel` which are vectors) you must supply an `:update-fn` function.
+If the field you want to tween is not a scalar numerical value (such as `:pos` or `:vel` which are vectors) you must supply an `:update-fn` function.
 
 This function should take the current value of the field, and a delta `d` to modify it by, it should return the new value of the field.
 
@@ -58,10 +66,15 @@ For convenience, the `quip.tween` namespace provides the `tween-x-fn` and `tween
 
 ``` Clojure
 ;; It's often easier to use the built in function
-(def t (quip.tween/tween
-        :pos
-        30
-        :update-fn quip.tween/tween-x-fn))
+(def t1 (quip.tween/tween
+         :pos
+         30
+         :update-fn quip.tween/tween-x-fn))
+        
+(def t2 (quip.tween/tween
+         :vel
+         10
+         :update-fn quip.tween/tween-y-fn))
 ```
 
 # Easing Functions
@@ -158,7 +171,7 @@ You can also specify a function to modify the sprite when it has completed the i
 
 ## Repetition
 
-You can specify a number of times to repeat the tween (including yoyo) with the `:repeat-times` optional argument. The value should be a positive integer, if you want a tween to repeat indefinitely you can simply use the `##Inf` symbolic value for infinity.
+You can specify a number of times to repeat the tween (including yoyo) with the `:repeat-times` optional argument (the default value is 1 for no additional repeats). The value should be a positive integer, if you want a tween to repeat indefinitely you can simply use the `##Inf` symbolic value for infinity.
 
 ``` Clojure
 ;; Flip the sprite upside down, then back up, 10 times
