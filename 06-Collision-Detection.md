@@ -26,21 +26,21 @@ You can specify a `:colliders` vector in a scene configuration map.
 
 (defn scenes []
   {:level-01 {:update-fn update-level-01
-              :draw-fn draw-level-01
+              :draw-fn draw-level-01!
               :colliders (colliders)}})
 ```
 
 The first collision handler takes both an `a` and a `b` sprite and returns an updated `a`. It's often necessary to have information on both sprites in order to update the sprite (how much damage does that bullet do? what was the wall on the left or right?). Conversely the second handler takes a `b` and an `a` and returns an updated `b`. Either handler can return `nil`, which will remove the sprite from the scene.
 
-> :warning: You must call the `quip.collision/update-collisions` function on the game state in your scene's update function:
+> :warning: You must call the `quip.collision/update-state` function on the game state in your scene's update function:
 
 ``` Clojure
 (defn update-level-01
   [state]
   (-> state
-      quip.sprite/update-scene-sprites
+      quip.sprite/update-state
       ;; You must update collisions for them to work
-      quip.collision/update-collisions))
+      quip.collision/update-state))
 ```
 
 # Collision Detection Functions
@@ -66,7 +66,7 @@ These functions are based on the geometric collision predicates functions found 
 
 # Custom Bounds Functions
 
-Sprites with complex shapes may want to specify a custom bounds function. When calling one of the built-in sprite creation functions you can set the `:points` optional argument to be a vector of `[x y]` positions relative to the sprite position (i.e. the top left of the sprite is [0 0]) that represent its bounding polygon. Alternatively you can set the `:bounds-fn` optional argument and provide a function that returns a bounding polygon points vector.
+Sprites with complex shapes may want to specify a custom bounds function. When calling one of the built-in sprite creation functions you can set the `:points` optional argument to be a vector of `[x y]` position tuples relative to the sprite position (i.e. the top left of the sprite is [0 0]) that represent its bounding polygon. Alternatively you can set the `:bounds-fn` optional argument and provide a function that returns a bounding polygon points vector.
 
 ``` Clojure
 (quip.sprite/image-sprite
@@ -77,11 +77,11 @@ Sprites with complex shapes may want to specify a custom bounds function. When c
  "ship.png"
  :points [[0 -160]     ;; Makes kind of a ship shape:
           [79 -67]     ;;
-          [79 90]      ;;    ^
-          [52 160]     ;;   / \
-          [-55 160]    ;;   | |
-          [-80 90]     ;;   | |
-          [-80 -67]])  ;;   └-┘
+          [79 90]      ;;    /\
+          [52 160]     ;;   /  \
+          [-55 160]    ;;   |  |
+          [-80 90]     ;;   |  |
+          [-80 -67]])  ;;   └──┘
 
 ```
 
