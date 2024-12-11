@@ -1,4 +1,4 @@
-For some quick demos, check out the example games [input-handling](https://github.com/Kimbsy/quip/tree/master/example_games/input-handling), [squidgy-box](https://github.com/Kimbsy/quip/tree/master/example_games/squidgy-box) and [mouse-controls](https://github.com/Kimbsy/quip/tree/master/example_games/mouse-controls).
+For some quick demos, check out the example games [input-handling](https://github.com/Kimbsy/quip/tree/master/example_games/input-handling), [squidgy-box](https://github.com/Kimbsy/quip/tree/master/example_games/squidgy-box), [clickable-sprites](https://github.com/Kimbsy/quip/tree/master/example_games/clickable-sprites) and [mouse-controls](https://github.com/Kimbsy/quip/tree/master/example_games/mouse-controls).
 
 # Keyboard Input
 
@@ -49,7 +49,22 @@ Whenever a key is pressed (or released) the game state will be threaded through 
 
 # Mouse Input
 
-Mouse input works similarly to the key-event handling, but there are more types of handlers. Most mouse event handlers take the state and a mouse-event:
+There are two ways of handling mouse input.
+
+### Sprite Click Handlers
+
+We can make a sprite clickable with `quip.input/on-click`. This function takes a sprite and an on-click function and returns a clickable sprite. When any mouse button is pressed quip will determine which sprites collide with the current mouse position (base on their configured or default collision detection properties, see [Collision Detection](https://github.com/Kimbsy/quip/wiki/06-Collision-Detection)) and invoke their on-click functions. The on-click functions take the game state and the sprite that was clicked, and should return the new game state.
+
+``` Clojure
+(-> (quip.sprite/text-sprite "play" [200 100]
+    (quip.input/on-click
+     (fn [state _s]
+       (quip.scene/transition state :level-01 :transition-length 30))))
+```
+
+### Mouse events
+
+Mouse-event handling works similarly to the key-event handling, but there are more types of handlers. Most mouse event handlers take the state and a mouse-event:
 
 ``` Clojure
 ;; An example mouse-event (left-clicking)
